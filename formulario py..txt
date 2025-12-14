@@ -1,0 +1,60 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# ------------------------------
+# Estructura del proyecto
+# ------------------------------
+tareas = []   # Lista general del proyecto
+
+def agregar_tarea():
+    nombre = txt_tarea.get().strip()
+
+    if nombre == "":
+        messagebox.showerror("Error", "Debe ingresar una tarea.")
+        return
+
+    tareas.append({"tarea": nombre, "estado": "Pendiente"})
+    actualizar_lista()
+    txt_tarea.delete(0, tk.END)
+    messagebox.showinfo("Éxito", "Tarea agregada correctamente.")
+
+def completar_tarea():
+    seleccion = lista_tareas.curselection()
+
+    if not seleccion:
+        messagebox.showerror("Error", "Seleccione una tarea.")
+        return
+
+    indice = seleccion[0]
+    tareas[indice]["estado"] = "Completada"
+    actualizar_lista()
+    messagebox.showinfo("Actualización", "Tarea completada.")
+
+def actualizar_lista():
+    lista_tareas.delete(0, tk.END)
+    for t in tareas:
+        lista_tareas.insert(tk.END, f"{t['tarea']} - {t['estado']}")
+
+# ------------------------------
+# Interfaz gráfica
+# ------------------------------
+ventana = tk.Tk()
+ventana.title("Gestión de Proyectos - Herramientas Digitales")
+ventana.geometry("450x400")
+ventana.resizable(False, False)
+
+tk.Label(ventana, text="Nueva tarea del proyecto:").pack()
+txt_tarea = tk.Entry(ventana, width=40)
+txt_tarea.pack(pady=5)
+
+tk.Button(ventana, text="Agregar Tarea", command=agregar_tarea,
+          bg="#4CAF50", fg="white", width=20).pack(pady=10)
+
+tk.Label(ventana, text="Listado de tareas:").pack()
+lista_tareas = tk.Listbox(ventana, width=50, height=10)
+lista_tareas.pack()
+
+tk.Button(ventana, text="Marcar como Completada", command=completar_tarea,
+          bg="#2196F3", fg="white", width=25).pack(pady=10)
+
+ventana.mainloop()
